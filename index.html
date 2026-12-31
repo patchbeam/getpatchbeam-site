@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Patchbeam | Real Shopify Accessibility Fixes Without Overlay Widgets</title>
-  <meta name="description" content="Fix the blank product photos and broken storefront buttons that $49/month overlay widgets miss." />
+  <title>Patchbeam | Fix Your Shopify Store's Accessibility Bugs Once</title>
+  <meta name="description" content="Find and fix broken buttons, hard-to-read prices, and unlabeled product photos directly in your Shopify store. No monthly app bloat. Your live store is never edited automatically." />
   <link rel="icon" type="image/png" href="assets/patchbeam_icon_512.png" />
   <style>
     :root {
@@ -116,6 +116,16 @@
     }
     .field:focus { outline: 2px solid var(--emerald); outline-offset: 1px; background: #fff; }
     .form-status { margin-top: 10px; font-size: 13px; color: var(--emerald); min-height: 18px; }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 40px;
+      font-size: 14px;
+      color: var(--body);
+    }
+    .callout strong { color: var(--ink); display: block; margin-bottom: 4px; }
     .founder-note {
       font-size: 13px;
       color: var(--body);
@@ -236,14 +246,14 @@
     <main>
       <div class="hero">
         <div class="meta">Free Early Pilot &middot; Shopify Stores</div>
-        <h1>Fix the real Shopify storefront bugs overlay widgets miss.</h1>
+        <h1>Fix your Shopify store's real accessibility bugs once, at the source.</h1>
         <p class="lead">
-          Paying $49/month for an accessibility widget still leaves blank product photos and broken buttons in your store. Patchbeam shows you the exact spots with live screenshots and hands you clean, permanent fixes (helping Google Images and mobile shoppers too).
+          Patchbeam checks your live store, shows every broken button, hard-to-read price, and unlabeled product photo with live screenshots, and gives you safe fixes you review first. No monthly app bloat. Your live store is never touched automatically.
         </p>
         <div class="cta-row">
           <a class="btn" href="#request-scorecard">Get your free visual scorecard</a>
           <a class="btn-ghost" href="sample-scorecard.html">See a live example</a>
-          <span class="sub-cta">Free during early pilot &middot; Zero live-store edits</span>
+          <span class="sub-cta">Free during early pilot &middot; No sales call &middot; Live store untouched</span>
         </div>
       </div>
 
@@ -263,7 +273,7 @@
           <tbody>
             <tr>
               <td><strong>Product photo</strong></td>
-              <td class="col-bad">alt="" (flagged by bots &amp; hidden from Google)</td>
+              <td class="col-bad">Missing description (invisible to screen readers)</td>
               <td class="col-good">"Navy ribbed merino wool beanie folded flat"</td>
             </tr>
             <tr>
@@ -280,11 +290,16 @@
         </table>
       </div>
 
+      <div class="callout">
+        <strong>Already using an accessibility app like accessiBe or UserWay?</strong>
+        Smart move trying to protect your store. Because widgets sit on top of your site, they leave your underlying product photos and button code unfixed. We show you the exact gaps left underneath.
+      </div>
+
       <h2>The 30-second version</h2>
       <dl class="story">
         <div class="story-row">
           <dt>Who</dt>
-          <dd>Independent Shopify owners tired of $49/month overlay widgets that still leave stores exposed.</dd>
+          <dd>Independent Shopify store owners who want accessibility bugs fixed permanently instead of renting another monthly app.</dd>
         </div>
         <div class="story-row">
           <dt>What</dt>
@@ -296,11 +311,11 @@
         </div>
         <div class="story-row">
           <dt>When</dt>
-          <dd>Before you spend another month paying for a widget that leaves the real store issues untouched.</dd>
+          <dd>Before another week goes by with broken buttons or unlabeled photos sitting in your store.</dd>
         </div>
         <div class="story-row">
           <dt>Why</dt>
-          <dd>One clean pass fixes real source code instead of hiding bugs behind a script, and cuts thousands of noisy warnings down to a few root causes.</dd>
+          <dd>Fixing the real store once closes the gaps that surface widgets leave open, without adding slow scripts or another monthly subscription.</dd>
         </div>
       </dl>
 
@@ -317,7 +332,7 @@
       </div>
 
       <p class="founder-note">
-        Built by Prince, a software engineer tired of seeing independent Shopify stores pay $49/month for overlay widgets that leave real storefront bugs untouched.
+        Built by Prince, a software engineer who wanted independent Shopify stores to have a clean, permanent fix instead of monthly accessibility scripts that leave real store bugs behind.
       </p>
 
       <p class="scope">

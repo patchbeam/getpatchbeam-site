@@ -217,9 +217,9 @@
     <section class="hero">
       <div>
         <div class="meta">Visual audit &middot; www.allbirds.com</div>
-        <h1>We found 4 theme issues and 1512 blank photos on Allbirds.</h1>
+        <h1>We found 4 theme issues and 1512 unlabeled photos on Allbirds.</h1>
         <p class="muted">
-          Real blank product photos and broken buttons on your live store that overlay widgets leave behind.
+          Real unlabeled product photos and broken buttons found on your live store. Review every fix before anything changes.
         </p>
         <div class="hero-cta">
           <a class="btn" href="index.html#request-scorecard">Audit my Shopify store free</a>
@@ -237,7 +237,7 @@
 
     <section class="metrics" aria-label="Audit summary">
       <div>
-        <div class="metric-label">Blank product photos</div>
+        <div class="metric-label">Unlabeled product photos</div>
         <div class="metric-val">1512</div>
       </div>
       <div>
@@ -258,7 +258,7 @@
             <div class="photo-copy">
               <div class="photo-title">Anytime Ankle Sock - Calm Teal</div>
               <div class="diff-list">
-                <div class="diff-row"><span class="diff-k bad">Today</span><span>Blank photo description</span></div>
+                <div class="diff-row"><span class="diff-k bad">Today</span><span>Missing photo description</span></div>
                 <div class="diff-row"><span class="diff-k good">Fixed</span><span>Calm Teal knit Anytime Ankle Sock angled left with dark mesh panels, yellow inner heel stripe, and allbirds toe logo.</span></div>
               </div>
             </div>
@@ -269,7 +269,7 @@
             <div class="photo-copy">
               <div class="photo-title">Anytime Ankle Sock - Deep Navy</div>
               <div class="diff-list">
-                <div class="diff-row"><span class="diff-k bad">Today</span><span>Blank photo description</span></div>
+                <div class="diff-row"><span class="diff-k bad">Today</span><span>Missing photo description</span></div>
                 <div class="diff-row"><span class="diff-k good">Fixed</span><span>Deep navy Anytime Ankle Sock, three-quarter view, with dark mesh panels, ribbed collar, heel tab, and yellow inner stripe.</span></div>
               </div>
             </div>
@@ -280,7 +280,7 @@
             <div class="photo-copy">
               <div class="photo-title">Anytime Ankle Sock - Blizzard (Spice Sole)</div>
               <div class="diff-list">
-                <div class="diff-row"><span class="diff-k bad">Today</span><span>Blank photo description</span></div>
+                <div class="diff-row"><span class="diff-k bad">Today</span><span>Missing photo description</span></div>
                 <div class="diff-row"><span class="diff-k good">Fixed</span><span>Side view of a white Anytime Ankle Sock with reddish-brown Spice sole, toe, heel, heel tab, and allbirds toe logo.</span></div>
               </div>
             </div>
@@ -318,16 +318,16 @@
                 </figure>
               <div>
                 <div class="meta">Found 8 times on your store</div>
-                <h3>Storefront readability issue detected in theme markup</h3>
+                <h3>Buttons and product links whose hidden labels disagree with what shoppers see</h3>
                 
       <div class="diff-list">
         <div class="diff-row">
           <span class="diff-k bad">Today</span>
-          <span>Shoppers using voice control or screen readers can hit a mismatch on color swatch buttons (8 occurrences across sampled templates, including button[data-handle=&quot;mens-wool-cruiser-light-grey&quot;]) where the visible text inside the button does not match the accessible name set by aria-label. When the visible label is missing from the accessible name, voice-control users may struggle to activate the swatch by speaking the text they see on screen, and screen reader users may hear phrasing that differs from the visual label. Because the captured snippet is truncated, verify the exact visible text inside the button during review.</span>
+          <span>Hidden button or link label disagrees with the visible text shoppers see.</span>
         </div>
         <div class="diff-row">
           <span class="diff-k good">Fixed</span>
-          <span>Clean source markup in your theme copy that passes automated checks.</span>
+          <span>Hidden label matches the visible text so screen readers and voice controls work cleanly.</span>
         </div>
       </div>
               </div>
@@ -371,31 +371,56 @@
       const form = document.getElementById('pilotForm');
       const emailInput = document.getElementById('pilotEmail');
       const statusEl = document.getElementById('pilotStatus');
-      if (!form || !emailInput || !statusEl) return;
+      const submitBtn = document.getElementById('pilotSubmitBtn');
+      if (!form || !emailInput || !statusEl || !submitBtn) return;
       const runId = "run_1d38d439c118";
       const storeUrl = "https://www.allbirds.com";
+      const hostLabel = "www.allbirds.com";
       const mailtoFallback = "mailto:support@getpatchbeam.com?subject=Fix%20www.allbirds.com%20(Free%20Pilot)&body=Hi%20Patchbeam%2C%0A%0APlease%20send%20the%20free%20pilot%20fixes%20for%20www.allbirds.com%20(Run%20run_1d38d439c118).%0A";
+      const web3formsKey = "";
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
+        const bot = document.getElementById('pilotBotcheck');
+        if (bot && bot.checked) return;
         const email = emailInput.value.trim();
         if (!email) return;
-        if (window.location.protocol === 'file:') {
-          window.location.href = mailtoFallback;
-          statusEl.textContent = 'Opening your email app. If nothing opens, email support@getpatchbeam.com with Run ' + runId + '.';
-          return;
-        }
+
+        submitBtn.disabled = true;
         statusEl.textContent = 'Sending request...';
+
         try {
-          const res = await fetch('/api/pilot-request', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ run_id: runId, store_url: storeUrl, email: email, source: 'proof_report' })
-          });
-          if (!res.ok) throw new Error('Request failed');
-          statusEl.textContent = 'Got it. We will send the free pilot fix pack to ' + email + '.';
+          let delivered = false;
+          if (web3formsKey) {
+            const wRes = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                access_key: web3formsKey,
+                subject: 'Pilot Fix Pack Request: ' + hostLabel + ' (' + runId + ')',
+                from_name: 'Patchbeam Visual Scorecard',
+                email: email,
+                store_url: storeUrl,
+                run_id: runId,
+                message: 'Requested free pilot fixes for ' + storeUrl + ' (Run ' + runId + ') from ' + email,
+              }),
+            });
+            const wData = await wRes.json();
+            if (wRes.ok && wData && wData.success) delivered = true;
+          }
+          if (window.location.protocol !== 'file:') {
+            fetch('/api/pilot-request', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ run_id: runId, store_url: storeUrl, email: email, source: 'proof_report' }),
+            }).catch(function () {});
+          }
+          if (!delivered) throw new Error('Submission failed');
+          statusEl.textContent = 'Got it. We will send the free pilot fixes for ' + hostLabel + ' to ' + email + '.';
           emailInput.value = '';
         } catch {
-          statusEl.innerHTML = 'Could not reach the server. <a href="' + mailtoFallback + '">Click here to send via email</a>.';
+          statusEl.innerHTML = 'Could not submit automatically. <a href="' + mailtoFallback + '">Click here to send via email</a>.';
+        } finally {
+          submitBtn.disabled = false;
         }
       });
     })();
