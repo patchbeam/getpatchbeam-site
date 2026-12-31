@@ -3,18 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Patchbeam | Shopify Accessibility Audits &amp; Source Fixes</title>
-  <meta name="description" content="Deterministic WCAG 2.1 Level AA storefront audits, verified Shopify Product CSV alt text, and clean CSS/DOM patch guides. No overlay widgets." />
+  <title>Patchbeam | Make Your Shopify Store Readable to Shoppers, Google &amp; AI</title>
+  <meta name="description" content="Make your Shopify store readable to mobile shoppers, Google Images, and AI shopping agents while closing the top technical gaps ADA demand-letter bots target. No overlay widgets." />
   <link rel="icon" type="image/png" href="assets/patchbeam_icon_512.png" />
   <style>
     :root {
       --bg: #0f172a;
       --surface: #1e293b;
+      --surface-deep: #0b1120;
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
+      --body: #cbd5e1;
       --accent: #10b981;
       --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --red-soft: rgba(248, 113, 113, 0.12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -25,18 +29,18 @@
       -webkit-font-smoothing: antialiased;
     }
     .wrap {
-      max-width: 780px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 40px 24px 72px;
+      padding: 36px 24px 80px;
     }
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 64px;
+      margin-bottom: 56px;
     }
     header img {
-      height: 44px;
+      height: 42px;
       width: auto;
       display: block;
     }
@@ -44,29 +48,40 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--accent);
-      background: rgba(16, 185, 129, 0.12);
+      background: var(--accent-soft);
       border: 1px solid rgba(16, 185, 129, 0.3);
       padding: 5px 12px;
       border-radius: 999px;
     }
+    .hero {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+    .kicker {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
     h1 {
-      font-size: clamp(32px, 5vw, 46px);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 20px;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
     }
     .lead {
       font-size: 18px;
       color: var(--muted);
-      margin-bottom: 36px;
-      max-width: 640px;
+      margin-bottom: 28px;
+      max-width: 650px;
     }
     .cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       align-items: center;
-      margin-bottom: 64px;
     }
     .btn {
       display: inline-block;
@@ -87,20 +102,103 @@
       font-weight: 600;
     }
     .btn-ghost:hover { background: var(--surface); }
-    .grid {
+
+    /* Visual Before / After Showcase */
+    .showcase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin: 40px 0 64px;
+    }
+    .showcase-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .showcase-head strong { color: var(--text); font-size: 14px; }
+    .compare-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .compare-col {
+      background: var(--surface-deep);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .compare-col.good {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .col-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .col-tag.bad { background: var(--red-soft); color: #fca5a5; }
+    .col-tag.good { background: var(--accent-soft); color: #6ee7b7; }
+    .mock-item {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+      font-size: 13px;
+    }
+    .mock-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mock-label { color: var(--muted); font-size: 12px; display: block; margin-bottom: 3px; }
+    .swatch {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .swatch-bad { background: #ffffff; color: #b5b5b5; }
+    .swatch-good { background: #ffffff; color: #0f172a; }
+
+    /* Sections */
+    section { margin-bottom: 60px; }
+    h2 {
+      font-size: clamp(22px, 3vw, 28px);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .section-intro {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
-      margin-bottom: 48px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
+      border-radius: 12px;
+      padding: 22px;
     }
-    .card h2 {
-      font-size: 16px;
+    .card-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      font-size: 17px;
       margin-bottom: 8px;
       color: var(--text);
     }
@@ -108,6 +206,32 @@
       font-size: 14px;
       color: var(--muted);
     }
+
+    /* 5 W's Clarity Strip */
+    .story-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .story-item {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .story-item strong {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .story-item p {
+      font-size: 14px;
+      color: var(--body);
+    }
+
     .note {
       background: rgba(30, 41, 59, 0.65);
       border-left: 3px solid var(--accent);
@@ -115,8 +239,10 @@
       border-radius: 0 8px 8px 0;
       font-size: 14px;
       color: var(--muted);
-      margin-bottom: 64px;
+      margin-bottom: 56px;
     }
+    .note strong { color: var(--text); }
+
     footer {
       border-top: 1px solid var(--border);
       padding-top: 24px;
@@ -139,37 +265,115 @@
   <div class="wrap">
     <header>
       <img src="assets/patchbeam_logo_horizontal.png" alt="Patchbeam" />
-      <span class="badge">Coming Soon</span>
+      <span class="badge">Early Access</span>
     </header>
 
     <main>
-      <h1>Fix real Shopify accessibility bugs without an overlay widget.</h1>
-      <p class="lead">
-        Patchbeam runs deterministic WCAG 2.1 Level AA checks on your public storefront, collapses thousands of noisy duplicate warnings into clear root causes, and delivers a ready-to-import Shopify Product CSV plus clean CSS and DOM fix guides.
-      </p>
+      <div class="hero">
+        <div class="kicker">For independent Shopify stores</div>
+        <h1>Make your store readable to shoppers, Google, and AI agents.</h1>
+        <p class="lead">
+          Blank product photos, washed-out mobile text, and unlabeled cart buttons quietly cost you Google traffic, mobile sales, and automated ADA demand letters. Patchbeam fixes your real catalog and theme in one clean pass, with zero overlay widgets.
+        </p>
 
-      <div class="cta-row">
-        <a class="btn" href="mailto:support@getpatchbeam.com?subject=Patchbeam%20Early%20Access">Request early access</a>
-        <a class="btn btn-ghost" href="#how-it-works">How it works</a>
+        <div class="cta-row">
+          <a class="btn" href="mailto:support@getpatchbeam.com?subject=Patchbeam%20Store%20Preview%20Request">Request a free 3-product preview</a>
+          <a class="btn btn-ghost" href="#why-it-matters">See why stores fix this</a>
+        </div>
       </div>
 
-      <section id="how-it-works" class="grid">
-        <div class="card">
-          <h2>1. Deterministic scan</h2>
-          <p>Checks your public catalog and core templates (home, collection, product, active cart, search) with Playwright and axe-core at desktop and mobile sizes.</p>
+      <div class="showcase" aria-label="Before and after Patchbeam example">
+        <div class="showcase-head">
+          <strong>What changes on a real Shopify store</strong>
+          <span>Real catalog CSV + copy-paste theme fixes (never a widget)</span>
         </div>
-        <div class="card">
-          <h2>2. Root-cause grouping</h2>
-          <p>Groups repeated warnings into 8 to 12 single-owner items separated cleanly across product media, theme code, and third-party apps.</p>
+        <div class="compare-grid">
+          <div class="compare-col">
+            <span class="col-tag bad">Before Patchbeam</span>
+            <div class="mock-item">
+              <span class="mock-label">Product photo seen by Google &amp; AI shopping agents</span>
+              <code>alt="" (invisible to image search and chat)</code>
+            </div>
+            <div class="mock-item">
+              <span class="mock-label">Sale price badge on a phone in sunlight</span>
+              <span class="swatch swatch-bad">Save 20% today</span>
+            </div>
+            <div class="mock-item">
+              <span class="mock-label">Cart icon button read by assistive tools</span>
+              <code>"Button" (no label, flagged by bots)</code>
+            </div>
+          </div>
+
+          <div class="compare-col good">
+            <span class="col-tag good">After Patchbeam</span>
+            <div class="mock-item">
+              <span class="mock-label">Product photo imported via verified Shopify CSV</span>
+              <span>"Navy blue ribbed merino wool beanie folded flat"</span>
+            </div>
+            <div class="mock-item">
+              <span class="mock-label">Sale price badge verified at readable contrast</span>
+              <span class="swatch swatch-good">Save 20% today</span>
+            </div>
+            <div class="mock-item">
+              <span class="mock-label">Cart icon button with clean theme label</span>
+              <span>"Open shopping cart" (clear to buyers and bots)</span>
+            </div>
+          </div>
         </div>
-        <div class="card">
-          <h2>3. Safe, concrete fixes</h2>
-          <p>Outputs a Shopify Product CSV for missing alt text plus copy-paste CSS and DOM patch instructions. Your live theme is never touched automatically.</p>
+      </div>
+
+      <section id="why-it-matters">
+        <h2>Why one clean pass pays off three ways</h2>
+        <p class="section-intro">
+          Shopify already handles your native checkout well. The gaps come from product photos, custom theme edits, and third-party apps added afterward. Fixing those gaps once improves visibility, usability, and legal hygiene together.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-kicker">1. Get found</div>
+            <h3>AI &amp; Google image visibility</h3>
+            <p>Shoppers increasingly ask Google AI Mode and ChatGPT for specific products. Clear photo descriptions help search crawlers and AI agents match your catalog instead of skipping blank images.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">2. Convert more phones</div>
+            <h3>Less mobile buying friction</h3>
+            <p>Readable prices on bright screens, clear variant labels, and properly labeled forms keep mobile shoppers moving smoothly to checkout instead of bouncing.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">3. Lower risk</div>
+            <h3>Close automated ADA bot triggers</h3>
+            <p>Missing product descriptions and unlabeled buttons are the top technical gaps automated demand-letter bots scrape Shopify for, even on stores paying monthly for overlay widgets.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="story">
+        <h2>The simple breakdown (Who, What, Where, When, Why)</h2>
+        <div class="story-list">
+          <div class="story-item">
+            <strong>Who it is for</strong>
+            <p>Independent Shopify store owners who want real catalog and theme fixes without $10,000 agency retainers or $49/month band-aid widgets.</p>
+          </div>
+          <div class="story-item">
+            <strong>What you receive</strong>
+            <p>A verified Shopify Product CSV (filling missing photo descriptions without touching prices or inventory) plus 8 to 12 plain-English theme fix cards with exact developer code tucked underneath.</p>
+          </div>
+          <div class="story-item">
+            <strong>Where fixes live</strong>
+            <p>Directly in your real Shopify catalog and an unpublished duplicate of your theme. Your live storefront is never edited automatically, and we flag third-party app issues separately.</p>
+          </div>
+          <div class="story-item">
+            <strong>When it makes sense</strong>
+            <p>Before ad spend leaks on hard-to-read mobile pages or an automated demand letter lands in your inbox. Start with a free 3-product preview before paying anything.</p>
+          </div>
+          <div class="story-item">
+            <strong>Why Patchbeam</strong>
+            <p>Raw scanners dump thousands of confusing code warnings. Patchbeam collapses duplicate errors into clear root causes you (or your AI assistant in Meta Muse or Claude) can act on in minutes.</p>
+          </div>
         </div>
       </section>
 
       <p class="note">
-        <strong>Clear scope:</strong> Patchbeam provides automated technical accessibility remediation and optimization. Automated checks catch common code and media barriers (such as missing alt text, low contrast, and unlabeled controls), yet do not replace full manual testing or constitute legal advice or compliance certification.
+        <strong>Honest scope:</strong> Patchbeam provides automated technical storefront remediation and accessibility optimization. Automated checks catch high-frequency code and image issues, yet do not replace full manual testing or constitute legal advice or lawsuit immunity.
       </p>
     </main>
 
