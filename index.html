@@ -308,9 +308,10 @@
         <h2>Want a free visual scorecard of your store?</h2>
         <p>Enter your Shopify domain and email. We send back live annotated screenshots and sample photo rewrites within 24 hours. No sales call, no credit card.</p>
         <form class="request-form" id="scorecardForm">
+          <input type="checkbox" name="botcheck" id="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
           <input class="field" id="storeUrl" type="text" required placeholder="yourstore.com" aria-label="Shopify store domain" />
           <input class="field" id="ownerEmail" type="email" required placeholder="you@yourstore.com" aria-label="Your email" />
-          <button class="btn" type="submit">Draft free scorecard request</button>
+          <button class="btn" id="submitBtn" type="submit">Request free scorecard</button>
         </form>
         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
       </div>
@@ -337,23 +338,55 @@
     (function () {
       const form = document.getElementById('scorecardForm');
       const statusEl = document.getElementById('formStatus');
-      if (!form || !statusEl) return;
-      form.addEventListener('submit', function (e) {
+      const submitBtn = document.getElementById('submitBtn');
+      if (!form || !statusEl || !submitBtn) return;
+      form.addEventListener('submit', async function (e) {
         e.preventDefault();
+        const bot = document.getElementById('botcheck');
+        if (bot && bot.checked) return;
         let store = document.getElementById('storeUrl').value.trim();
         const email = document.getElementById('ownerEmail').value.trim();
         if (!store || !email) return;
         if (!/^https?:\/\//i.test(store)) {
           store = 'https://' + store;
         }
-        const subject = encodeURIComponent('Free Patchbeam Visual Scorecard: ' + store);
-        const body = encodeURIComponent('Hi Prince,\n\nPlease run a free visual scorecard on ' + store + ' and send it to ' + email + '.\n');
-        const mailto = 'mailto:support@getpatchbeam.com?subject=' + subject + '&body=' + body;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText('Store: ' + store + ' | Email: ' + email).catch(function () {});
+        const subject = 'Free Patchbeam Visual Scorecard: ' + store;
+        const mailto =
+          'mailto:support@getpatchbeam.com?subject=' +
+          encodeURIComponent(subject) +
+          '&body=' +
+          encodeURIComponent('Hi Prince,\n\nPlease run a free visual scorecard on ' + store + ' and send it to ' + email + '.\n');
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        statusEl.textContent = 'Submitting your request...';
+
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: '037ff0fe-e1b0-4f8b-b167-41a6db3e0095',
+              subject: subject,
+              from_name: 'Patchbeam Website',
+              email: email,
+              store_url: store,
+              message: 'Requested free visual scorecard for ' + store + ' from ' + email,
+            }),
+          });
+          const data = await res.json();
+          if (res.ok && data && data.success) {
+            statusEl.textContent = 'Request received. We will email your visual scorecard to ' + email + ' within 24 hours.';
+            form.reset();
+          } else {
+            throw new Error((data && data.message) || 'Submission failed');
+          }
+        } catch (err) {
+          statusEl.innerHTML = 'Could not submit automatically. <a href="' + mailto + '">Click here to email support@getpatchbeam.com</a>.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Request free scorecard';
         }
-        window.location.href = mailto;
-        statusEl.textContent = 'Opening your email draft to support@getpatchbeam.com (details copied to clipboard if no mail app opens).';
       });
     })();
   </script>
