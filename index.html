@@ -268,6 +268,17 @@
     }
     .cta-panel h2 { margin: 0 0 4px; font-size: 17px; }
     .cta-panel p { font-size: 14px; color: var(--muted); }
+    .manual-fallback { margin: -22px 0 32px; font-size: 13px; color: var(--muted); }
+    .manual-fallback summary { cursor: pointer; color: var(--muted); list-style: none; }
+    .manual-fallback summary::-webkit-details-marker { display: none; }
+    .manual-fallback summary span { color: var(--emerald); font-weight: 500; }
+    .manual-fallback summary:hover span { text-decoration: underline; }
+    .manual-fallback[open] {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
 
     .scope { font-size: 12px; color: var(--muted); margin-bottom: 32px; }
     footer {
@@ -298,7 +309,7 @@
     </header>
 
     <main>
-      <div class="hero">
+      <div class="hero" id="scan">
         <div class="meta">Free Early Pilot &middot; Shopify Stores</div>
         <h1>Fix your Shopify store's real accessibility bugs once, at the source.</h1>
         <p class="lead">
@@ -382,17 +393,24 @@
         </div>
       </dl>
 
-      <div class="cta-panel" id="request-scorecard" style="display:block;">
-        <h2>Prefer we scan it and email you the scorecard?</h2>
-        <p>Enter your Shopify domain and email. We send back live annotated screenshots and sample photo fixes within 24 hours. No sales call, no credit card.</p>
+      <div class="cta-panel" id="request-scorecard">
+        <div>
+          <h2>See what is sitting on your store right now</h2>
+          <p>Instant visual scorecard in about 35 seconds. No signup, no sales call, live store untouched.</p>
+        </div>
+        <a class="btn" href="#scan" id="scrollToScanBtn">Scan my store free</a>
+      </div>
+
+      <details class="manual-fallback" id="manualFallback">
+        <summary>Store password-protected or scan hit a snag? <span>Request a manual check instead</span></summary>
         <form class="request-form" id="scorecardForm">
           <input type="checkbox" name="botcheck" id="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
           <input class="field" id="storeUrl" type="text" required placeholder="yourstore.com" aria-label="Shopify store domain" />
           <input class="field" id="ownerEmail" type="email" required placeholder="you@yourstore.com" aria-label="Your email" />
-          <button class="btn" id="submitBtn" type="submit">Request free scorecard</button>
+          <button class="btn" id="submitBtn" type="submit">Send manual request</button>
         </form>
         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-      </div>
+      </details>
 
       <p class="founder-note">
         Built by Prince, a software engineer who wanted independent Shopify stores to have a clean, permanent fix instead of monthly accessibility scripts that leave real store bugs behind.
@@ -496,11 +514,29 @@
             }
             const msg = err && err.message ? err.message : 'Scan could not finish.';
             scanStatus.innerHTML =
-              msg + ' <a href="#request-scorecard">Request it by email below instead &darr;</a>';
+              msg + ' <a href="#manualFallback" id="openManualFallbackLink">Request a manual check instead &darr;</a>';
+            const openLink = document.getElementById('openManualFallbackLink');
+            if (openLink) {
+              openLink.addEventListener('click', function () {
+                const details = document.getElementById('manualFallback');
+                if (details) details.open = true;
+                const fallbackStore = document.getElementById('storeUrl');
+                if (fallbackStore && scanInput.value.trim()) fallbackStore.value = scanInput.value.trim();
+              });
+            }
           } finally {
             scanBtn.disabled = false;
             scanBtn.textContent = 'Scan my store free';
           }
+        });
+      }
+
+      const scrollToScanBtn = document.getElementById('scrollToScanBtn');
+      if (scrollToScanBtn && scanInput) {
+        scrollToScanBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          scanInput.focus();
         });
       }
 
@@ -553,7 +589,7 @@
           statusEl.innerHTML = 'Could not submit automatically. <a href="' + mailto + '">Click here to email support@getpatchbeam.com</a>.';
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Request free scorecard';
+          submitBtn.textContent = 'Send manual request';
         }
       });
     })();
