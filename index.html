@@ -4,253 +4,248 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Patchbeam | Make Your Shopify Store Readable to Shoppers, Google &amp; AI</title>
-  <meta name="description" content="Make your Shopify store readable to mobile shoppers, Google Images, and AI shopping agents while closing the top technical gaps ADA demand-letter bots target. No overlay widgets." />
+  <meta name="description" content="Visual storefront audits and real source fixes for Shopify stores. Improve Google and AI shopping visibility, remove mobile buying friction, and close automated ADA triggers without overlay widgets." />
   <link rel="icon" type="image/png" href="assets/patchbeam_icon_512.png" />
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-deep: #0b1120;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --body: #cbd5e1;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-soft: rgba(16, 185, 129, 0.12);
-      --red-soft: rgba(248, 113, 113, 0.12);
+      --canvas: #fafafa;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --line: rgba(15, 23, 42, 0.09);
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --red: #dc2626;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 15px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
     .wrap {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 36px 24px 80px;
+      padding: 32px 24px 80px;
     }
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
       margin-bottom: 56px;
     }
-    header img {
-      height: 42px;
-      width: auto;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
       display: block;
     }
-    .badge {
+    .brand span { color: var(--emerald); }
+    .nav-link {
       font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 5px 12px;
-      border-radius: 999px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
     }
+    .nav-link:hover { color: var(--ink); }
+
     .hero {
-      max-width: 720px;
-      margin-bottom: 36px;
+      max-width: 700px;
+      margin-bottom: 48px;
     }
-    .kicker {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
+    .meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald);
       margin-bottom: 12px;
     }
     h1 {
-      font-size: clamp(32px, 5vw, 48px);
+      font-size: clamp(32px, 5vw, 46px);
       line-height: 1.12;
       letter-spacing: -0.025em;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .lead {
-      font-size: 18px;
-      color: var(--muted);
+      font-size: 17px;
+      color: var(--body);
       margin-bottom: 28px;
-      max-width: 650px;
     }
     .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 16px;
       align-items: center;
     }
     .btn {
       display: inline-block;
-      background: var(--accent);
-      color: #06281e;
-      font-weight: 700;
-      font-size: 15px;
+      background: var(--emerald);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
       text-decoration: none;
-      padding: 13px 22px;
+      padding: 12px 20px;
       border-radius: 8px;
       transition: background 0.15s ease;
     }
-    .btn:hover { background: var(--accent-hover); }
-    .btn-ghost {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
+    .btn:hover { background: var(--emerald-hover); }
+    .text-link {
+      font-size: 14px;
       font-weight: 600;
+      color: var(--body);
+      text-decoration: none;
     }
-    .btn-ghost:hover { background: var(--surface); }
+    .text-link:hover { color: var(--ink); }
 
-    /* Visual Before / After Showcase */
+    /* Crisp Editorial Before / After Table */
     .showcase {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      margin: 40px 0 64px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 56px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     }
     .showcase-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
       gap: 8px;
       margin-bottom: 16px;
-      font-size: 13px;
-      color: var(--muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
     }
-    .showcase-head strong { color: var(--text); font-size: 14px; }
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 14px;
+    .showcase-head strong { font-size: 14px; }
+    .showcase-head span { font-size: 12px; color: var(--muted); }
+    .diff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
     }
-    .compare-col {
-      background: var(--surface-deep);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-    }
-    .compare-col.good {
-      border-color: rgba(16, 185, 129, 0.45);
-    }
-    .col-tag {
-      display: inline-block;
+    .diff-table th {
+      text-align: left;
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      color: var(--muted);
+      padding: 8px 12px 10px 0;
     }
-    .col-tag.bad { background: var(--red-soft); color: #fca5a5; }
-    .col-tag.good { background: var(--accent-soft); color: #6ee7b7; }
-    .mock-item {
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(51, 65, 85, 0.6);
-      font-size: 13px;
+    .diff-table td {
+      padding: 14px 12px 14px 0;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--body);
     }
-    .mock-item:last-child { border-bottom: 0; padding-bottom: 0; }
-    .mock-label { color: var(--muted); font-size: 12px; display: block; margin-bottom: 3px; }
+    .col-bad { color: var(--red); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .col-good { color: var(--ink); font-weight: 500; }
     .swatch {
       display: inline-block;
       padding: 2px 8px;
       border-radius: 4px;
       font-weight: 700;
       font-size: 12px;
+      border: 1px solid var(--line);
     }
-    .swatch-bad { background: #ffffff; color: #b5b5b5; }
-    .swatch-good { background: #ffffff; color: #0f172a; }
+    .swatch-bad { background: #fff; color: #b5b5b5; }
+    .swatch-good { background: #fff; color: #0f172a; }
 
     /* Sections */
-    section { margin-bottom: 60px; }
+    section { margin-bottom: 56px; }
     h2 {
-      font-size: clamp(22px, 3vw, 28px);
+      font-size: 22px;
       letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
     .section-intro {
       color: var(--muted);
-      font-size: 16px;
+      font-size: 15px;
       margin-bottom: 24px;
-      max-width: 680px;
+      max-width: 660px;
     }
-    .grid-3 {
+
+    /* Clean typographic list instead of generic 3-card AI grid */
+    .pillars {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 720px) { .pillars { grid-template-columns: 1fr; gap: 20px; } }
+    .pillars h3 { font-size: 15px; margin-bottom: 6px; color: var(--ink); }
+    .pillars p { font-size: 14px; color: var(--body); }
+
+    /* 5 W's definition list */
+    .story {
+      border-top: 1px solid var(--line);
+    }
+    .story-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
       gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-    }
-    .card-kicker {
+    @media (max-width: 600px) { .story-row { grid-template-columns: 1fr; gap: 4px; } }
+    .story-row dt {
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    .card h3 {
-      font-size: 17px;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-    .card p {
-      font-size: 14px;
       color: var(--muted);
+      padding-top: 2px;
     }
-
-    /* 5 W's Clarity Strip */
-    .story-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .story-item {
-      background: rgba(30, 41, 59, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
-    }
-    .story-item strong {
-      display: block;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .story-item p {
+    .story-row dd {
       font-size: 14px;
       color: var(--body);
     }
 
-    .note {
-      background: rgba(30, 41, 59, 0.65);
-      border-left: 3px solid var(--accent);
-      padding: 16px 20px;
-      border-radius: 0 8px 8px 0;
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 56px;
+    .cta-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 48px;
     }
-    .note strong { color: var(--text); }
+    .cta-panel h2 { font-size: 19px; margin-bottom: 4px; }
+    .cta-panel p { font-size: 14px; color: var(--muted); max-width: 520px; }
+
+    .scope {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
 
     footer {
-      border-top: 1px solid var(--border);
-      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 12px;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
     }
     footer a {
@@ -258,121 +253,125 @@
       text-decoration: none;
       margin-left: 16px;
     }
-    footer a:hover { color: var(--text); }
+    footer a:hover { color: var(--ink); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <img src="assets/patchbeam_logo_horizontal.png" alt="Patchbeam" />
-      <span class="badge">Early Access</span>
+      <a class="brand" href="index.html">
+        <img src="assets/patchbeam_icon_512.png" alt="" />
+        Patch<span>beam</span>
+      </a>
+      <nav>
+        <a class="nav-link" href="#why">Why it matters</a>
+        <a class="nav-link" href="#how">How it works</a>
+        <a class="nav-link" href="privacy.html">Privacy</a>
+      </nav>
     </header>
 
     <main>
       <div class="hero">
-        <div class="kicker">For independent Shopify stores</div>
+        <div class="meta">For independent Shopify stores</div>
         <h1>Make your store readable to shoppers, Google, and AI agents.</h1>
         <p class="lead">
-          Blank product photos, washed-out mobile text, and unlabeled cart buttons quietly cost you Google traffic, mobile sales, and automated ADA demand letters. Patchbeam fixes your real catalog and theme in one clean pass, with zero overlay widgets.
+          Blank product photos, washed-out mobile text, and unlabeled cart buttons quietly cost you search traffic, mobile sales, and automated ADA demand letters. Patchbeam builds a visual scorecard of your real storefront and delivers clean source fixes with zero overlay widgets.
         </p>
-
         <div class="cta-row">
-          <a class="btn" href="mailto:support@getpatchbeam.com?subject=Patchbeam%20Store%20Preview%20Request">Request a free 3-product preview</a>
-          <a class="btn btn-ghost" href="#why-it-matters">See why stores fix this</a>
+          <a class="btn" href="mailto:support@getpatchbeam.com?subject=Patchbeam%20Visual%20Scorecard%20Request">Request a free visual scorecard</a>
+          <a class="text-link" href="#how">See what you get &rarr;</a>
         </div>
       </div>
 
       <div class="showcase" aria-label="Before and after Patchbeam example">
         <div class="showcase-head">
           <strong>What changes on a real Shopify store</strong>
-          <span>Real catalog CSV + copy-paste theme fixes (never a widget)</span>
+          <span>Real catalog CSV + copy-paste theme patches</span>
         </div>
-        <div class="compare-grid">
-          <div class="compare-col">
-            <span class="col-tag bad">Before Patchbeam</span>
-            <div class="mock-item">
-              <span class="mock-label">Product photo seen by Google &amp; AI shopping agents</span>
-              <code>alt="" (invisible to image search and chat)</code>
-            </div>
-            <div class="mock-item">
-              <span class="mock-label">Sale price badge on a phone in sunlight</span>
-              <span class="swatch swatch-bad">Save 20% today</span>
-            </div>
-            <div class="mock-item">
-              <span class="mock-label">Cart icon button read by assistive tools</span>
-              <code>"Button" (no label, flagged by bots)</code>
-            </div>
-          </div>
-
-          <div class="compare-col good">
-            <span class="col-tag good">After Patchbeam</span>
-            <div class="mock-item">
-              <span class="mock-label">Product photo imported via verified Shopify CSV</span>
-              <span>"Navy blue ribbed merino wool beanie folded flat"</span>
-            </div>
-            <div class="mock-item">
-              <span class="mock-label">Sale price badge verified at readable contrast</span>
-              <span class="swatch swatch-good">Save 20% today</span>
-            </div>
-            <div class="mock-item">
-              <span class="mock-label">Cart icon button with clean theme label</span>
-              <span>"Open shopping cart" (clear to buyers and bots)</span>
-            </div>
-          </div>
-        </div>
+        <table class="diff-table">
+          <thead>
+            <tr>
+              <th>Storefront element</th>
+              <th>Before Patchbeam</th>
+              <th>After Patchbeam</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Product photo</strong></td>
+              <td class="col-bad">alt="" (invisible to Google &amp; AI chat)</td>
+              <td class="col-good">"Navy ribbed merino wool beanie folded flat"</td>
+            </tr>
+            <tr>
+              <td><strong>Mobile sale badge</strong></td>
+              <td><span class="swatch swatch-bad">Save 20% today</span></td>
+              <td><span class="swatch swatch-good">Save 20% today</span></td>
+            </tr>
+            <tr>
+              <td><strong>Cart icon button</strong></td>
+              <td class="col-bad">"Button" (unlabeled, flagged by bots)</td>
+              <td class="col-good">"Open shopping cart" (clear to buyers and bots)</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <section id="why-it-matters">
+      <section id="why">
         <h2>Why one clean pass pays off three ways</h2>
         <p class="section-intro">
-          Shopify already handles your native checkout well. The gaps come from product photos, custom theme edits, and third-party apps added afterward. Fixing those gaps once improves visibility, usability, and legal hygiene together.
+          Shopify already handles your native checkout well. The gaps come from product photos, theme edits, and third-party apps added afterward. Fixing the source once improves visibility, usability, and risk hygiene together.
         </p>
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-kicker">1. Get found</div>
-            <h3>AI &amp; Google image visibility</h3>
-            <p>Shoppers increasingly ask Google AI Mode and ChatGPT for specific products. Clear photo descriptions help search crawlers and AI agents match your catalog instead of skipping blank images.</p>
+        <div class="pillars">
+          <div>
+            <h3>1. AI &amp; Google visibility</h3>
+            <p>Shoppers increasingly ask Google AI Mode and ChatGPT for specific products. Descriptive photo alt text helps search crawlers and AI agents match your catalog instead of skipping blank images.</p>
           </div>
-          <div class="card">
-            <div class="card-kicker">2. Convert more phones</div>
-            <h3>Less mobile buying friction</h3>
-            <p>Readable prices on bright screens, clear variant labels, and properly labeled forms keep mobile shoppers moving smoothly to checkout instead of bouncing.</p>
+          <div>
+            <h3>2. Less mobile buying friction</h3>
+            <p>Readable prices on bright phone screens, clear variant dropdowns, and labeled form inputs keep mobile shoppers moving cleanly through checkout.</p>
           </div>
-          <div class="card">
-            <div class="card-kicker">3. Lower risk</div>
-            <h3>Close automated ADA bot triggers</h3>
-            <p>Missing product descriptions and unlabeled buttons are the top technical gaps automated demand-letter bots scrape Shopify for, even on stores paying monthly for overlay widgets.</p>
+          <div>
+            <h3>3. Fewer automated ADA triggers</h3>
+            <p>Blank product descriptions and unlabeled buttons are the exact flaws automated demand-letter bots scrape Shopify for, even on stores paying monthly for overlay widgets.</p>
           </div>
         </div>
       </section>
 
-      <section id="story">
-        <h2>The simple breakdown (Who, What, Where, When, Why)</h2>
-        <div class="story-list">
-          <div class="story-item">
-            <strong>Who it is for</strong>
-            <p>Independent Shopify store owners who want real catalog and theme fixes without $10,000 agency retainers or $49/month band-aid widgets.</p>
+      <section id="how">
+        <h2>Who, What, Where, When, Why</h2>
+        <dl class="story">
+          <div class="story-row">
+            <dt>Who it is for</dt>
+            <dd>Independent Shopify store owners who want real catalog and theme fixes without $10,000 agency retainers or $49/month overlay scripts.</dd>
           </div>
-          <div class="story-item">
-            <strong>What you receive</strong>
-            <p>A verified Shopify Product CSV (filling missing photo descriptions without touching prices or inventory) plus 8 to 12 plain-English theme fix cards with exact developer code tucked underneath.</p>
+          <div class="story-row">
+            <dt>What you get</dt>
+            <dd>A bespoke visual scorecard showing annotated screenshots from your live store, a verified Shopify Product CSV (up to 1,000 missing photo descriptions), and consolidated developer patch cards.</dd>
           </div>
-          <div class="story-item">
-            <strong>Where fixes live</strong>
-            <p>Directly in your real Shopify catalog and an unpublished duplicate of your theme. Your live storefront is never edited automatically, and we flag third-party app issues separately.</p>
+          <div class="story-row">
+            <dt>Where fixes live</dt>
+            <dd>Directly in your real Shopify product catalog and an unpublished duplicate of your theme. Your live storefront is never edited automatically, and third-party app issues are separated cleanly.</dd>
           </div>
-          <div class="story-item">
-            <strong>When it makes sense</strong>
-            <p>Before ad spend leaks on hard-to-read mobile pages or an automated demand letter lands in your inbox. Start with a free 3-product preview before paying anything.</p>
+          <div class="story-row">
+            <dt>When to run it</dt>
+            <dd>Before ad spend leaks on hard-to-read mobile pages or a demand letter lands in your inbox. Start with a free visual scorecard of your own store before paying anything.</dd>
           </div>
-          <div class="story-item">
-            <strong>Why Patchbeam</strong>
-            <p>Raw scanners dump thousands of confusing code warnings. Patchbeam collapses duplicate errors into clear root causes you (or your AI assistant in Meta Muse or Claude) can act on in minutes.</p>
+          <div class="story-row">
+            <dt>Why Patchbeam</dt>
+            <dd>Raw scanners dump thousands of noisy warnings. Patchbeam consolidates repeated widget errors into a short list of single-owner fixes you (or your assistant in Meta Muse or Claude) can act on quickly.</dd>
           </div>
-        </div>
+        </dl>
       </section>
 
-      <p class="note">
+      <div class="cta-panel">
+        <div>
+          <h2>See your own store's visual scorecard</h2>
+          <p>Send us your public Shopify URL and we will send back a custom visual audit showing real screenshots and sample product rewrites before you pay a dollar.</p>
+        </div>
+        <a class="btn" href="mailto:support@getpatchbeam.com?subject=Patchbeam%20Visual%20Scorecard%20Request">Request free scorecard</a>
+      </div>
+
+      <p class="scope">
         <strong>Honest scope:</strong> Patchbeam provides automated technical storefront remediation and accessibility optimization. Automated checks catch high-frequency code and image issues, yet do not replace full manual testing or constitute legal advice or lawsuit immunity.
       </p>
     </main>
