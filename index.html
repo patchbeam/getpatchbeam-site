@@ -71,6 +71,26 @@
     }
     .lead { font-size: 16px; color: var(--body); margin-bottom: 24px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .hero-scan-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .hero-scan-form .field {
+      flex: 1 1 240px;
+      background: var(--surface);
+    }
+    .scan-status {
+      font-size: 13px;
+      color: var(--body);
+      min-height: 20px;
+      margin-bottom: 4px;
+    }
+    .scan-status a { color: var(--emerald); font-weight: 600; text-decoration: none; }
+    .scan-status a:hover { text-decoration: underline; }
+    .btn:disabled { opacity: 0.65; cursor: wait; }
     .btn {
       display: inline-block;
       background: var(--emerald);
@@ -250,11 +270,13 @@
         <p class="lead">
           Patchbeam checks your live store, shows every broken button, hard-to-read price, and unlabeled product photo with live screenshots, and gives you safe fixes you review first. No monthly app bloat. Your live store is never touched automatically.
         </p>
-        <div class="cta-row">
-          <a class="btn" href="#request-scorecard">Get your free visual scorecard</a>
+        <form class="hero-scan-form" id="instantScanForm">
+          <input class="field" id="instantStoreUrl" type="text" required placeholder="yourstore.com" aria-label="Shopify store domain" />
+          <button class="btn" id="instantScanBtn" type="submit">Scan my store free</button>
           <a class="btn-ghost" href="sample-scorecard.html">See a live example</a>
-          <span class="sub-cta">Free during early pilot &middot; No sales call &middot; Live store untouched</span>
-        </div>
+        </form>
+        <div class="scan-status" id="instantScanStatus" role="status" aria-live="polite"></div>
+        <div class="sub-cta">Instant visual scorecard in about 35 seconds &middot; No signup &middot; Live store untouched</div>
       </div>
 
       <div class="showcase" aria-label="Before and after Patchbeam example">
@@ -320,8 +342,8 @@
       </dl>
 
       <div class="cta-panel" id="request-scorecard" style="display:block;">
-        <h2>Want a free visual scorecard of your store?</h2>
-        <p>Enter your Shopify domain and email. We send back live annotated screenshots and sample photo rewrites within 24 hours. No sales call, no credit card.</p>
+        <h2>Prefer we scan it and email you the scorecard?</h2>
+        <p>Enter your Shopify domain and email. We send back live annotated screenshots and sample photo fixes within 24 hours. No sales call, no credit card.</p>
         <form class="request-form" id="scorecardForm">
           <input type="checkbox" name="botcheck" id="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
           <input class="field" id="storeUrl" type="text" required placeholder="yourstore.com" aria-label="Shopify store domain" />
@@ -351,6 +373,56 @@
   </div>
   <script>
     (function () {
+      const API_BASE = 'https://patchbeam-api-464127857276.us-central1.run.app';
+      const scanForm = document.getElementById('instantScanForm');
+      const scanInput = document.getElementById('instantStoreUrl');
+      const scanBtn = document.getElementById('instantScanBtn');
+      const scanStatus = document.getElementById('instantScanStatus');
+
+      if (scanForm && scanInput && scanBtn && scanStatus) {
+        scanForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          let store = scanInput.value.trim();
+          if (!store) return;
+          if (!/^https?:\/\//i.test(store)) {
+            store = 'https://' + store;
+          }
+          scanBtn.disabled = true;
+          scanBtn.textContent = 'Scanning...';
+          scanStatus.textContent = 'Checking your live store and capturing screenshots (about 30 to 50 seconds)...';
+
+          try {
+            const res = await fetch(API_BASE + '/api/scan', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ store_url: store }),
+            });
+            const data = await res.json();
+            if (!res.ok || !data || !data.proof_report_url) {
+              throw new Error((data && data.error) || 'Could not scan that store.');
+            }
+            const photos = typeof data.missing_alt_count === 'number' ? data.missing_alt_count : 0;
+            const causes = Array.isArray(data.top_root_causes) ? data.top_root_causes.length : 0;
+            scanStatus.innerHTML =
+              'Done: found <strong>' +
+              photos +
+              '</strong> unlabeled photos and <strong>' +
+              causes +
+              '</strong> theme issues. <a href="' +
+              data.proof_report_url +
+              '">Open your visual scorecard &rarr;</a>';
+            window.location.href = data.proof_report_url;
+          } catch (err) {
+            const msg = err && err.message ? err.message : 'Scan could not finish.';
+            scanStatus.innerHTML =
+              msg + ' <a href="#request-scorecard">Request it by email below instead &darr;</a>';
+          } finally {
+            scanBtn.disabled = false;
+            scanBtn.textContent = 'Scan my store free';
+          }
+        });
+      }
+
       const form = document.getElementById('scorecardForm');
       const statusEl = document.getElementById('formStatus');
       const submitBtn = document.getElementById('submitBtn');
