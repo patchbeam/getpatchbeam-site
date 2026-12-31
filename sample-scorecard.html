@@ -148,6 +148,8 @@
     @media (max-width: 700px) { .finding-layout.with-shot { grid-template-columns: 1fr; } }
     .shot { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #f8fafc; }
     .shot img { width: 100%; height: auto; display: block; }
+    .impact-line { font-size: 14px; color: var(--body); margin: 0 0 10px; }
+    .section-note { font-size: 14px; color: var(--muted); margin: -4px 0 14px; }
 
     .diff-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .diff-row { display: flex; align-items: baseline; gap: 10px; font-size: 14px; color: var(--body); padding-top: 8px; border-top: 1px solid var(--line); }
@@ -254,6 +256,8 @@
     
 
     <h2>Sample product photo rewrites</h2>
+    <p class="section-note">You see these photos clearly, but screen readers, automated accessibility checks, and Google Images currently see an empty box.</p>
+    
           <div class="photo-row">
             <img src="https://cdn.shopify.com/s/files/1/1104/4168/files/SKU-SOCKS-GLOBAL-ANKLE-BLIZZARD-1_Resize_0005_SKU-SOCKS-GLOBAL-ANKLE-CALM-TEAL-1-min.png?v=1776807110" alt="" loading="lazy" />
             <div class="photo-copy">
@@ -297,6 +301,7 @@
               <div>
                 <div class="meta">Found 20 times on your store</div>
                 <h3>Unlabeled icon buttons that screen readers and AI agents cannot read</h3>
+                <p class="impact-line">In your homepage slider, shoppers using screen readers hear only &quot;Button&quot; and cannot tell what to click, which automated accessibility scans flag right away.</p>
                 
       <div class="diff-list">
         <div class="diff-row">
@@ -320,6 +325,7 @@
               <div>
                 <div class="meta">Found 8 times on your store</div>
                 <h3>Buttons and product links whose hidden labels disagree with what shoppers see</h3>
+                <p class="impact-line">On your product pages, hidden labels disagree with the visible text shoppers see, so voice tools and screen readers click the wrong control.</p>
                 
       <div class="diff-list">
         <div class="diff-row">
@@ -341,6 +347,7 @@
               <div>
                 <div class="meta">Found 2 times on your store</div>
                 <h3>Links with no readable destination label</h3>
+                <p class="impact-line">On your product pages, icon links have no readable destination, so screen readers and search crawlers cannot tell where clicking leads.</p>
                 
       <div class="diff-list">
         <div class="diff-row">

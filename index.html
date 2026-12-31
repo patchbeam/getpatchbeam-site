@@ -167,7 +167,7 @@
       vertical-align: middle;
       color: var(--body);
     }
-    .col-bad { color: var(--red); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .col-bad { color: #991b1b; font-size: 13px; }
     .col-good { color: var(--ink); font-weight: 500; }
     .swatch {
       display: inline-block;
@@ -273,17 +273,17 @@
           <tbody>
             <tr>
               <td><strong>Product photo</strong></td>
-              <td class="col-bad">Missing description (invisible to screen readers)</td>
+              <td class="col-bad">You see the photo, but screen readers, automated checks, and Google Images see an empty box.</td>
               <td class="col-good">"Navy ribbed merino wool beanie folded flat"</td>
             </tr>
             <tr>
               <td><strong>Sale badge</strong></td>
-              <td><span class="swatch swatch-bad">Save 20%</span></td>
+              <td><span class="swatch swatch-bad">Save 20%</span><br /><small style="color:var(--muted);">Hard to read outdoors on phones; fails readability checks.</small></td>
               <td><span class="swatch swatch-good">Save 20%</span></td>
             </tr>
             <tr>
               <td><strong>Cart button</strong></td>
-              <td class="col-bad">"Button" (no label)</td>
+              <td class="col-bad">Reads only as "Button", blocking blind shoppers at checkout and tripping automated scans.</td>
               <td class="col-good">"Open shopping cart"</td>
             </tr>
           </tbody>
