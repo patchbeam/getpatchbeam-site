@@ -28,6 +28,22 @@
       -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 880px; margin: 0 auto; }
+    .sample-banner {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .sample-banner a { color: #047857; font-weight: 700; text-decoration: none; }
+    .sample-banner a:hover { text-decoration: underline; }
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -184,6 +200,10 @@
 </head>
 <body>
   <div class="wrap">
+    <div class="sample-banner">
+        <span><strong>Live Example:</strong> Generated from www.allbirds.com.</span>
+        <a href="index.html#request-scorecard">Run this free visual audit on your own store &rarr;</a>
+      </div>
     <div class="topbar">
       <div class="brand-lockup">
         <img class="site-icon" src="https://www.allbirds.com/cdn/shop/files/favicon.png?v=1719584207" alt="" />
@@ -191,7 +211,7 @@
         <span class="brand-x">&times;</span>
         <span class="brand">Patch<span>beam</span></span>
       </div>
-      <a class="btn" href="#get-fixes">Send me the fixes (Free Pilot)</a>
+      <a class="btn" href="index.html#request-scorecard">Audit my Shopify store free</a>
     </div>
 
     <section class="hero">
@@ -199,11 +219,11 @@
         <div class="meta">Visual audit &middot; www.allbirds.com</div>
         <h1>We found 4 theme issues and 1512 blank photos on Allbirds.</h1>
         <p class="muted">
-          Real elements on your live store that trigger automated ADA demand-letter scans and hurt mobile or Google readability.
+          Real blank product photos and broken storefront controls on your live site that hurt Google Images, mobile shoppers, and automated accessibility checks.
         </p>
         <div class="hero-cta">
-          <a class="btn" href="#get-fixes">Send me the fixes (Free Pilot)</a>
-          <span class="meta">Zero overlay widgets &middot; Live store untouched</span>
+          <a class="btn" href="index.html#request-scorecard">Audit my Shopify store free</a>
+          <span class="meta">No sales call &middot; No credit card &middot; Live store untouched</span>
         </div>
       </div>
       <div class="browser-frame">
@@ -232,7 +252,41 @@
 
     
 
-    <h2>What we caught on your live site</h2>
+    <h2>Sample product photo rewrites</h2>
+          <div class="photo-row">
+            <img src="https://cdn.shopify.com/s/files/1/1104/4168/files/SKU-SOCKS-GLOBAL-ANKLE-BLIZZARD-1_Resize_0005_SKU-SOCKS-GLOBAL-ANKLE-CALM-TEAL-1-min.png?v=1776807110" alt="" loading="lazy" />
+            <div class="photo-copy">
+              <div class="photo-title">Anytime Ankle Sock - Calm Teal</div>
+              <div class="diff-list">
+                <div class="diff-row"><span class="diff-k bad">Today</span><span>Blank photo description</span></div>
+                <div class="diff-row"><span class="diff-k good">Fixed</span><span>Calm Teal knit Anytime Ankle Sock angled left with dark mesh panels, yellow inner heel stripe, and allbirds toe logo.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-row">
+            <img src="https://cdn.shopify.com/s/files/1/1104/4168/files/A11170_24Q4_Anytime_Ankle_Sock_Deep_Navy_A-2000x2000.png?v=1727375577" alt="" loading="lazy" />
+            <div class="photo-copy">
+              <div class="photo-title">Anytime Ankle Sock - Deep Navy</div>
+              <div class="diff-list">
+                <div class="diff-row"><span class="diff-k bad">Today</span><span>Blank photo description</span></div>
+                <div class="diff-row"><span class="diff-k good">Fixed</span><span>Deep navy Anytime Ankle Sock, three-quarter view, with dark mesh panels, ribbed collar, heel tab, and yellow inner stripe.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-row">
+            <img src="https://cdn.shopify.com/s/files/1/1104/4168/files/A12699-front-2400x2400.png?v=1769025823" alt="" loading="lazy" />
+            <div class="photo-copy">
+              <div class="photo-title">Anytime Ankle Sock - Blizzard (Spice Sole)</div>
+              <div class="diff-list">
+                <div class="diff-row"><span class="diff-k bad">Today</span><span>Blank photo description</span></div>
+                <div class="diff-row"><span class="diff-k good">Fixed</span><span>Side view of a white Anytime Ankle Sock with reddish-brown Spice sole, toe, heel, heel tab, and allbirds toe logo.</span></div>
+              </div>
+            </div>
+          </div>
+
+    <h2>Storefront theme issues caught live</h2>
     
           <article class="finding">
             <div class="finding-layout with-shot">
@@ -269,11 +323,11 @@
       <div class="diff-list">
         <div class="diff-row">
           <span class="diff-k bad">Today</span>
-          <span>Flagged by automated storefront accessibility checks.</span>
+          <span>Shoppers using voice control or screen readers can hit a mismatch on color swatch buttons (8 occurrences across sampled templates, including button[data-handle=&quot;mens-wool-cruiser-light-grey&quot;]) where the visible text inside the button does not match the accessible name set by aria-label. When the visible label is missing from the accessible name, voice-control users may struggle to activate the swatch by speaking the text they see on screen, and screen reader users may hear phrasing that differs from the visual label. Because the captured snippet is truncated, verify the exact visible text inside the button during review.</span>
         </div>
         <div class="diff-row">
           <span class="diff-k good">Fixed</span>
-          <span>Clean source markup that passes automated checks.</span>
+          <span>Clean source markup in your theme copy that passes automated checks.</span>
         </div>
       </div>
               </div>
@@ -301,49 +355,10 @@
             </div>
           </article>
 
-    <h2>Sample product photo rewrites</h2>
-          <div class="photo-row">
-            <img src="https://cdn.shopify.com/s/files/1/1104/4168/files/SKU-SOCKS-GLOBAL-ANKLE-BLIZZARD-1_Resize_0005_SKU-SOCKS-GLOBAL-ANKLE-CALM-TEAL-1-min.png?v=1776807110" alt="" loading="lazy" />
-            <div class="photo-copy">
-              <div class="photo-title">Anytime Ankle Sock - Calm Teal</div>
-              <div class="diff-list">
-                <div class="diff-row"><span class="diff-k bad">Today</span><span>Blank photo description</span></div>
-                <div class="diff-row"><span class="diff-k good">Fixed</span><span>Calm Teal knit Anytime Ankle Sock angled left with dark mesh panels, yellow inner heel stripe, and allbirds toe logo.</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="photo-row">
-            <img src="https://cdn.shopify.com/s/files/1/1104/4168/files/A11170_24Q4_Anytime_Ankle_Sock_Deep_Navy_A-2000x2000.png?v=1727375577" alt="" loading="lazy" />
-            <div class="photo-copy">
-              <div class="photo-title">Anytime Ankle Sock - Deep Navy</div>
-              <div class="diff-list">
-                <div class="diff-row"><span class="diff-k bad">Today</span><span>Blank photo description</span></div>
-                <div class="diff-row"><span class="diff-k good">Fixed</span><span>Deep navy Anytime Ankle Sock, three-quarter view, with dark mesh panels, ribbed collar, heel tab, and yellow inner stripe.</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="photo-row">
-            <img src="https://cdn.shopify.com/s/files/1/1104/4168/files/A12699-front-2400x2400.png?v=1769025823" alt="" loading="lazy" />
-            <div class="photo-copy">
-              <div class="photo-title">Anytime Ankle Sock - Blizzard (Spice Sole)</div>
-              <div class="diff-list">
-                <div class="diff-row"><span class="diff-k bad">Today</span><span>Blank photo description</span></div>
-                <div class="diff-row"><span class="diff-k good">Fixed</span><span>Side view of a white Anytime Ankle Sock with reddish-brown Spice sole, toe, heel, heel tab, and allbirds toe logo.</span></div>
-              </div>
-            </div>
-          </div>
-
     <section class="cta" id="get-fixes">
-      <h2>Want the ready-to-apply fixes for Allbirds?</h2>
-      <p>Free during our early pilot. Zero live-store edits.</p>
-      <form class="pilot-form" id="pilotForm">
-        <input class="pilot-input" id="pilotEmail" type="email" required placeholder="you@yourstore.com" aria-label="Work email" />
-        <button class="btn" type="submit">Send me the fixes (Free Pilot)</button>
-      </form>
-      <div class="form-status" id="pilotStatus" role="status" aria-live="polite"></div>
-      <div class="form-fallback">Prefer email directly? <a href="mailto:support@getpatchbeam.com?subject=Fix%20www.allbirds.com%20(Free%20Pilot)&amp;body=Hi%20Patchbeam%2C%0A%0APlease%20send%20the%20free%20pilot%20fixes%20for%20www.allbirds.com%20(Run%20run_1d38d439c118).%0A">support@getpatchbeam.com</a></div>
+      <h2>Want this free visual audit on your own Shopify store?</h2>
+      <p>Free during our early pilot. No sales call, no credit card, and zero live-store edits.</p>
+      <a class="btn" href="index.html#request-scorecard">Get my free visual scorecard</a>
     </section>
 
     <footer class="footnote">

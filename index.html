@@ -250,7 +250,7 @@
       <div class="showcase" aria-label="Before and after Patchbeam example">
         <div class="showcase-head">
           <strong>What Patchbeam fixes</strong>
-          <span>Real Shopify CSV + copy-paste theme code</span>
+          <span>Safe Shopify alt-text CSV + clean theme handoff notes</span>
         </div>
         <table class="diff-table">
           <thead>
@@ -288,7 +288,7 @@
         </div>
         <div class="story-row">
           <dt>What</dt>
-          <dd>A visual storefront scorecard, a verified Shopify Alt-Text CSV (plus a 1-product test CSV), and consolidated theme fix cards.</dd>
+          <dd>A visual scorecard of your store, a safe Shopify alt-text CSV (updates photo descriptions only, never prices or inventory, plus a 1-product test file), and a plain-English theme handoff sheet you can apply yourself or forward to any Shopify freelancer.</dd>
         </div>
         <div class="story-row">
           <dt>Where</dt>
@@ -306,11 +306,11 @@
 
       <div class="cta-panel" id="request-scorecard" style="display:block;">
         <h2>Want a free visual scorecard of your store?</h2>
-        <p>Enter your Shopify URL and email. We will send back live annotated screenshots and sample product photo rewrites.</p>
+        <p>Enter your Shopify domain and email. We send back live annotated screenshots and sample photo rewrites within 24 hours. No sales call, no credit card.</p>
         <form class="request-form" id="scorecardForm">
-          <input class="field" id="storeUrl" type="url" required placeholder="https://yourstore.com" aria-label="Shopify store URL" />
+          <input class="field" id="storeUrl" type="text" required placeholder="yourstore.com" aria-label="Shopify store domain" />
           <input class="field" id="ownerEmail" type="email" required placeholder="you@yourstore.com" aria-label="Your email" />
-          <button class="btn" type="submit">Request free scorecard</button>
+          <button class="btn" type="submit">Draft free scorecard request</button>
         </form>
         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
       </div>
@@ -340,9 +340,12 @@
       if (!form || !statusEl) return;
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        const store = document.getElementById('storeUrl').value.trim();
+        let store = document.getElementById('storeUrl').value.trim();
         const email = document.getElementById('ownerEmail').value.trim();
         if (!store || !email) return;
+        if (!/^https?:\/\//i.test(store)) {
+          store = 'https://' + store;
+        }
         const subject = encodeURIComponent('Free Patchbeam Visual Scorecard: ' + store);
         const body = encodeURIComponent('Hi Prince,\n\nPlease run a free visual scorecard on ' + store + ' and send it to ' + email + '.\n');
         const mailto = 'mailto:support@getpatchbeam.com?subject=' + subject + '&body=' + body;
