@@ -80,10 +80,47 @@
       text-decoration: none;
       padding: 11px 20px;
       border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
       transition: background 0.15s ease;
     }
     .btn:hover { background: var(--emerald-hover); }
+    .btn-ghost {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+    .btn-ghost:hover { border-color: rgba(15, 23, 42, 0.25); }
     .sub-cta { font-size: 13px; color: var(--muted); }
+    .request-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .field {
+      flex: 1 1 200px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+    .field:focus { outline: 2px solid var(--emerald); outline-offset: 1px; background: #fff; }
+    .form-status { margin-top: 10px; font-size: 13px; color: var(--emerald); min-height: 18px; }
+    .founder-note {
+      font-size: 13px;
+      color: var(--body);
+      margin-bottom: 18px;
+    }
 
     .showcase {
       background: var(--surface);
@@ -204,7 +241,8 @@
           Patchbeam captures live screenshots of your broken storefront controls and blank product photos, then delivers clean source fixes (plus better Google Images and mobile readability as a bonus).
         </p>
         <div class="cta-row">
-          <a class="btn" href="mailto:support@getpatchbeam.com?subject=Free%20Patchbeam%20Visual%20Scorecard">Get your free visual scorecard</a>
+          <a class="btn" href="#request-scorecard">Get your free visual scorecard</a>
+          <a class="btn-ghost" href="sample-scorecard.html">See a live example</a>
           <span class="sub-cta">Free during early pilot &middot; Zero live-store edits</span>
         </div>
       </div>
@@ -266,13 +304,20 @@
         </div>
       </dl>
 
-      <div class="cta-panel">
-        <div>
-          <h2>Want a free visual scorecard of your store?</h2>
-          <p>Email your Shopify URL and we will send back live annotated screenshots and sample product rewrites.</p>
-        </div>
-        <a class="btn" href="mailto:support@getpatchbeam.com?subject=Free%20Patchbeam%20Visual%20Scorecard">Request free scorecard</a>
+      <div class="cta-panel" id="request-scorecard" style="display:block;">
+        <h2>Want a free visual scorecard of your store?</h2>
+        <p>Enter your Shopify URL and email. We will send back live annotated screenshots and sample product photo rewrites.</p>
+        <form class="request-form" id="scorecardForm">
+          <input class="field" id="storeUrl" type="url" required placeholder="https://yourstore.com" aria-label="Shopify store URL" />
+          <input class="field" id="ownerEmail" type="email" required placeholder="you@yourstore.com" aria-label="Your email" />
+          <button class="btn" type="submit">Request free scorecard</button>
+        </form>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
       </div>
+
+      <p class="founder-note">
+        Built by Prince, a software engineer tired of seeing independent Shopify stores pay $49/month for overlay widgets that leave real storefront bugs untouched.
+      </p>
 
       <p class="scope">
         <strong>Scope:</strong> Patchbeam provides automated technical accessibility remediation, not legal advice or lawsuit immunity.
@@ -288,5 +333,26 @@
       </nav>
     </footer>
   </div>
+  <script>
+    (function () {
+      const form = document.getElementById('scorecardForm');
+      const statusEl = document.getElementById('formStatus');
+      if (!form || !statusEl) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const store = document.getElementById('storeUrl').value.trim();
+        const email = document.getElementById('ownerEmail').value.trim();
+        if (!store || !email) return;
+        const subject = encodeURIComponent('Free Patchbeam Visual Scorecard: ' + store);
+        const body = encodeURIComponent('Hi Prince,\n\nPlease run a free visual scorecard on ' + store + ' and send it to ' + email + '.\n');
+        const mailto = 'mailto:support@getpatchbeam.com?subject=' + subject + '&body=' + body;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('Store: ' + store + ' | Email: ' + email).catch(function () {});
+        }
+        window.location.href = mailto;
+        statusEl.textContent = 'Opening your email draft to support@getpatchbeam.com (details copied to clipboard if no mail app opens).';
+      });
+    })();
+  </script>
 </body>
 </html>
