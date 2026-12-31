@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patchbeam | Shopify Accessibility Audits &amp; Source Fixes</title>
+  <meta name="description" content="Deterministic WCAG 2.1 Level AA storefront audits, verified Shopify Product CSV alt text, and clean CSS/DOM patch guides. No overlay widgets." />
+  <link rel="icon" type="image/png" href="assets/patchbeam_icon_512.png" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 64px;
+    }
+    header img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+    .badge {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .lead {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 36px;
+      max-width: 640px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #06281e;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .btn-ghost:hover { background: var(--surface); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h2 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .note {
+      background: rgba(30, 41, 59, 0.65);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 64px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 16px;
+    }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="assets/patchbeam_logo_horizontal.png" alt="Patchbeam" />
+      <span class="badge">Coming Soon</span>
+    </header>
+
+    <main>
+      <h1>Fix real Shopify accessibility bugs without an overlay widget.</h1>
+      <p class="lead">
+        Patchbeam runs deterministic WCAG 2.1 Level AA checks on your public storefront, collapses thousands of noisy duplicate warnings into clear root causes, and delivers a ready-to-import Shopify Product CSV plus clean CSS and DOM fix guides.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn" href="mailto:support@getpatchbeam.com?subject=Patchbeam%20Early%20Access">Request early access</a>
+        <a class="btn btn-ghost" href="#how-it-works">How it works</a>
+      </div>
+
+      <section id="how-it-works" class="grid">
+        <div class="card">
+          <h2>1. Deterministic scan</h2>
+          <p>Checks your public catalog and core templates (home, collection, product, active cart, search) with Playwright and axe-core at desktop and mobile sizes.</p>
+        </div>
+        <div class="card">
+          <h2>2. Root-cause grouping</h2>
+          <p>Groups repeated warnings into 8 to 12 single-owner items separated cleanly across product media, theme code, and third-party apps.</p>
+        </div>
+        <div class="card">
+          <h2>3. Safe, concrete fixes</h2>
+          <p>Outputs a Shopify Product CSV for missing alt text plus copy-paste CSS and DOM patch instructions. Your live theme is never touched automatically.</p>
+        </div>
+      </section>
+
+      <p class="note">
+        <strong>Clear scope:</strong> Patchbeam provides automated technical accessibility remediation and optimization. Automated checks catch common code and media barriers (such as missing alt text, low contrast, and unlabeled controls), yet do not replace full manual testing or constitute legal advice or compliance certification.
+      </p>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Patchbeam</span>
+      <nav>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:support@getpatchbeam.com">support@getpatchbeam.com</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
