@@ -90,6 +90,40 @@
     }
     .scan-status a { color: var(--emerald); font-weight: 600; text-decoration: none; }
     .scan-status a:hover { text-decoration: underline; }
+    .scan-progress {
+      display: none;
+      margin: 10px 0 8px;
+    }
+    .scan-progress.active { display: block; }
+    .scan-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--body);
+      margin-bottom: 6px;
+    }
+    .scan-pct {
+      font-weight: 700;
+      color: var(--emerald);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .scan-track {
+      height: 6px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .scan-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--emerald);
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
     .btn:disabled { opacity: 0.65; cursor: wait; }
     .btn {
       display: inline-block;
@@ -275,6 +309,13 @@
           <button class="btn" id="instantScanBtn" type="submit">Scan my store free</button>
           <a class="btn-ghost" href="sample-scorecard.html">See a live example</a>
         </form>
+        <div class="scan-progress" id="instantScanProgress" aria-hidden="true">
+          <div class="scan-progress-top">
+            <span id="instantScanStep">Checking your live store...</span>
+            <span class="scan-pct" id="instantScanPct">0%</span>
+          </div>
+          <div class="scan-track"><div class="scan-fill" id="instantScanFill"></div></div>
+        </div>
         <div class="scan-status" id="instantScanStatus" role="status" aria-live="polite"></div>
         <div class="sub-cta">Instant visual scorecard in about 35 seconds &middot; No signup &middot; Live store untouched</div>
       </div>
@@ -378,6 +419,18 @@
       const scanInput = document.getElementById('instantStoreUrl');
       const scanBtn = document.getElementById('instantScanBtn');
       const scanStatus = document.getElementById('instantScanStatus');
+      const scanProgress = document.getElementById('instantScanProgress');
+      const scanStep = document.getElementById('instantScanStep');
+      const scanPct = document.getElementById('instantScanPct');
+      const scanFill = document.getElementById('instantScanFill');
+
+      function stepLabelForPct(pct) {
+        if (pct < 25) return 'Checking your live storefront and product catalog...';
+        if (pct < 55) return 'Capturing screenshots of buttons, links, and prices...';
+        if (pct < 78) return 'Grouping repeated issues into clean root causes...';
+        if (pct < 100) return 'Writing sample product photo descriptions...';
+        return 'Scorecard ready. Opening now...';
+      }
 
       if (scanForm && scanInput && scanBtn && scanStatus) {
         scanForm.addEventListener('submit', async function (e) {
@@ -389,7 +442,28 @@
           }
           scanBtn.disabled = true;
           scanBtn.textContent = 'Scanning...';
-          scanStatus.textContent = 'Checking your live store and capturing screenshots (about 30 to 50 seconds)...';
+          scanStatus.textContent = '';
+
+          let pct = 6;
+          const startedAt = Date.now();
+          const setProgress = function (val) {
+            const clamped = Math.max(0, Math.min(100, Math.round(val)));
+            if (scanPct) scanPct.textContent = clamped + '%';
+            if (scanFill) scanFill.style.width = clamped + '%';
+            if (scanStep) scanStep.textContent = stepLabelForPct(clamped);
+          };
+          if (scanProgress) {
+            scanProgress.classList.add('active');
+            scanProgress.setAttribute('aria-hidden', 'false');
+          }
+          setProgress(pct);
+
+          const timer = window.setInterval(function () {
+            const elapsedSec = (Date.now() - startedAt) / 1000;
+            // Smooth asymptotic rise toward 92% so progress never stalls or hits 100% early.
+            pct = 6 + 86 * (1 - Math.exp(-elapsedSec / 22));
+            setProgress(pct);
+          }, 400);
 
           try {
             const res = await fetch(API_BASE + '/api/scan', {
@@ -401,6 +475,8 @@
             if (!res.ok || !data || !data.proof_report_url) {
               throw new Error((data && data.error) || 'Could not scan that store.');
             }
+            window.clearInterval(timer);
+            setProgress(100);
             const photos = typeof data.missing_alt_count === 'number' ? data.missing_alt_count : 0;
             const causes = Array.isArray(data.top_root_causes) ? data.top_root_causes.length : 0;
             scanStatus.innerHTML =
@@ -413,6 +489,11 @@
               '">Open your visual scorecard &rarr;</a>';
             window.location.href = data.proof_report_url;
           } catch (err) {
+            window.clearInterval(timer);
+            if (scanProgress) {
+              scanProgress.classList.remove('active');
+              scanProgress.setAttribute('aria-hidden', 'true');
+            }
             const msg = err && err.message ? err.message : 'Scan could not finish.';
             scanStatus.innerHTML =
               msg + ' <a href="#request-scorecard">Request it by email below instead &darr;</a>';
