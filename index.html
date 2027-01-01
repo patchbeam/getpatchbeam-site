@@ -471,14 +471,6 @@
       const scanPct = document.getElementById('instantScanPct');
       const scanFill = document.getElementById('instantScanFill');
 
-      function stepLabelForPct(pct) {
-        if (pct < 25) return 'Checking your live storefront and product catalog...';
-        if (pct < 55) return 'Capturing screenshots of buttons, links, and prices...';
-        if (pct < 78) return 'Grouping repeated issues into clean root causes...';
-        if (pct < 100) return 'Writing sample product photo descriptions...';
-        return 'Scorecard ready. Opening now...';
-      }
-
       if (scanForm && scanInput && scanBtn && scanStatus) {
         scanForm.addEventListener('submit', async function (e) {
           e.preventDefault();
@@ -491,41 +483,70 @@
           scanBtn.textContent = 'Scanning...';
           scanStatus.textContent = '';
 
-          let pct = 6;
-          const startedAt = Date.now();
-          const setProgress = function (val) {
-            const clamped = Math.max(0, Math.min(100, Math.round(val)));
-            if (scanPct) scanPct.textContent = clamped + '%';
-            if (scanFill) scanFill.style.width = clamped + '%';
-            if (scanStep) scanStep.textContent = stepLabelForPct(clamped);
+          let pct = 8;
+          let targetCap = 54;
+          const setProgress = function (val, label) {
+            pct = Math.max(pct, Math.min(100, Math.round(val)));
+            if (scanPct) scanPct.textContent = pct + '%';
+            if (scanFill) scanFill.style.width = pct + '%';
+            if (scanStep && label) scanStep.textContent = label;
           };
           if (scanProgress) {
             scanProgress.classList.add('active');
             scanProgress.setAttribute('aria-hidden', 'false');
           }
-          setProgress(pct);
+          setProgress(8, 'Checking your live storefront and product catalog...');
 
           const timer = window.setInterval(function () {
-            const elapsedSec = (Date.now() - startedAt) / 1000;
-            // Smooth asymptotic rise toward 92% so progress never stalls or hits 100% early.
-            pct = 6 + 86 * (1 - Math.exp(-elapsedSec / 22));
-            setProgress(pct);
-          }, 400);
+            if (pct < targetCap) setProgress(pct + 1);
+          }, 900);
 
           try {
             const res = await fetch(API_BASE + '/api/scan', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: { 'Content-Type': 'application/json', Accept: 'application/x-ndjson' },
               body: JSON.stringify({ store_url: store }),
             });
-            const data = await res.json();
-            if (!res.ok || !data || !data.proof_report_url) {
-              const e = new Error((data && data.error) || 'Could not scan that store.');
-              if (data && data.code) e.code = data.code;
-              throw e;
+            if (!res.ok) {
+              const errData = await res.json().catch(function () { return {}; });
+              const err = new Error((errData && errData.error) || 'Could not scan that store.');
+              if (errData && errData.code) err.code = errData.code;
+              throw err;
+            }
+            let data = null;
+            const ct = res.headers.get('content-type') || '';
+            if (res.body && ct.includes('ndjson')) {
+              const reader = res.body.getReader();
+              const decoder = new TextDecoder();
+              let buf = '';
+              while (true) {
+                const chunk = await reader.read();
+                if (chunk.done) break;
+                buf += decoder.decode(chunk.value, { stream: true });
+                const lines = buf.split('\n');
+                buf = lines.pop() || '';
+                for (let i = 0; i < lines.length; i += 1) {
+                  const line = lines[i].trim();
+                  if (!line) continue;
+                  const ev = JSON.parse(line);
+                  if (ev.type === 'progress') {
+                    targetCap = Math.min(96, (ev.pct || pct) + 14);
+                    setProgress(ev.pct, ev.stage);
+                  } else if (ev.type === 'done') {
+                    data = ev.payload;
+                  } else if (ev.type === 'error') {
+                    throw new Error(ev.error || 'Could not scan that store.');
+                  }
+                }
+              }
+            } else {
+              data = await res.json();
+            }
+            if (!data || !data.proof_report_url) {
+              throw new Error('Could not scan that store.');
             }
             window.clearInterval(timer);
-            setProgress(100);
+            setProgress(100, 'Scorecard ready. Opening now...');
             const photos = typeof data.missing_alt_count === 'number' ? data.missing_alt_count : 0;
             const causes = Array.isArray(data.top_root_causes) ? data.top_root_causes.length : 0;
             scanStatus.innerHTML =
