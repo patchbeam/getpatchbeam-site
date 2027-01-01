@@ -147,6 +147,11 @@
       border-radius: 999px;
       transition: width 0.45s ease;
     }
+    .scan-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
     .btn:disabled { opacity: 0.65; cursor: wait; }
     .btn {
       display: inline-block;
@@ -349,6 +354,7 @@
             <span class="scan-pct" id="instantScanPct">0%</span>
           </div>
           <div class="scan-track"><div class="scan-fill" id="instantScanFill"></div></div>
+          <div class="scan-hint">Usually takes 30 to 50 seconds.</div>
         </div>
         <div class="scan-status" id="instantScanStatus" role="status" aria-live="polite"></div>
         <div class="sub-cta">Instant visual scorecard in about 35 seconds &middot; No signup &middot; Live store untouched</div>
@@ -514,7 +520,9 @@
             });
             const data = await res.json();
             if (!res.ok || !data || !data.proof_report_url) {
-              throw new Error((data && data.error) || 'Could not scan that store.');
+              const e = new Error((data && data.error) || 'Could not scan that store.');
+              if (data && data.code) e.code = data.code;
+              throw e;
             }
             window.clearInterval(timer);
             setProgress(100);
@@ -535,9 +543,13 @@
               scanProgress.classList.remove('active');
               scanProgress.setAttribute('aria-hidden', 'true');
             }
+            const isNotShopify = err && err.code === 'NOT_SHOPIFY';
             const msg = err && err.message ? err.message : 'Scan could not finish.';
+            const linkLabel = isNotShopify
+              ? 'Leave your email below for a heads up when we add your platform &darr;'
+              : 'Request a manual check instead &darr;';
             scanStatus.innerHTML =
-              msg + ' <a href="#manualFallback" id="openManualFallbackLink">Request a manual check instead &darr;</a>';
+              msg + ' <a href="#manualFallback" id="openManualFallbackLink">' + linkLabel + '</a>';
             const openLink = document.getElementById('openManualFallbackLink');
             if (openLink) {
               openLink.addEventListener('click', function () {
